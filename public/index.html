@@ -4,6 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>우주 탐사 포트폴리오</title>
+  <script>
+    // Request only the map for this viewport, before React loads.
+    if (location.pathname === new URL("%PUBLIC_URL%/", location.href).pathname) {
+      const map = matchMedia("(max-width: 600px)").matches
+        ? "mobile-projects"
+        : matchMedia("(max-width: 1024px)").matches
+          ? "tablet-projects"
+          : "project-map";
+      const preload = document.createElement("link");
+      preload.rel = "preload";
+      preload.as = "image";
+      preload.setAttribute("fetchpriority", "high");
+      preload.href = "%PUBLIC_URL%/exploration/map/" + map + ".webp";
+      document.head.appendChild(preload);
+    }
+  </script>
 </head>
 <body>
   <div id="root"></div>

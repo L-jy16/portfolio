@@ -8,21 +8,25 @@ import React, {
 } from "react";
 import { useNavigate } from "react-router-dom";
 import LandingTransition from "../components/exploration/LandingTransition";
-import map from "../assets/exploration/project-map.webp";
 import flightBackground from "../assets/exploration/project-flight.webp";
-import tabletMap from "../assets/exploration/tablet-projects.webp";
-import mobileMap from "../assets/exploration/mobile-projects.webp";
 import previousPortfolioHome from "../assets/exploration/previous-portfolio-home.png";
 import resumeArchive from "../assets/exploration/vault/archive.webp";
 import contactDesk from "../assets/exploration/contact-desk.png";
 import githubLogo from "../assets/exploration/youtube/github.svg";
 import githubDesk from "../assets/exploration/youtube/github-desk.webp";
 import rocket from "../assets/exploration/project-rocket.png";
+import vaultArtwork from "../assets/exploration/vault/room-wall.webp";
+import gootppiArtwork from "../assets/exploration/gootppi/lounge.webp";
+import movieArtwork from "../assets/exploration/movie/cinema.webp";
+import youtubeArtwork from "../assets/exploration/youtube/studio.webp";
+import myuduckArtwork from "../assets/exploration/myuduck/theater.webp";
+import studyplanArtwork from "../assets/exploration/study-plan/studio.webp";
 
 const projects = [
   {
     name: "금고 통합 관리 시스템",
     route: "/projects/vault",
+    artwork: vaultArtwork,
     x: 512,
     y: 185,
     width: 254,
@@ -31,6 +35,7 @@ const projects = [
   {
     name: "우리동네 오타쿠",
     route: "/projects/gootppi",
+    artwork: gootppiArtwork,
     x: 1157,
     y: 192,
     width: 240,
@@ -39,6 +44,7 @@ const projects = [
   {
     name: "영화 프로젝트",
     route: "/projects/movie",
+    artwork: movieArtwork,
     x: 312,
     y: 443,
     width: 216,
@@ -47,6 +53,7 @@ const projects = [
   {
     name: "유튜브 프로젝트",
     route: "/projects/youtube",
+    artwork: youtubeArtwork,
     x: 1360,
     y: 448,
     width: 226,
@@ -55,6 +62,7 @@ const projects = [
   {
     name: "뮤덕",
     route: "/projects/myuduck",
+    artwork: myuduckArtwork,
     x: 579,
     y: 639,
     width: 245,
@@ -63,6 +71,7 @@ const projects = [
   {
     name: "졸업 프로젝트",
     route: "/projects/study-plan",
+    artwork: studyplanArtwork,
     x: 1080,
     y: 641,
     width: 234,
@@ -103,7 +112,7 @@ const bounds = ([x, y, width, height]) => ({ x, y, width, height });
 
 const layouts = {
   desktop: {
-    image: map,
+    image: `${process.env.PUBLIC_URL}/exploration/map/project-map.webp`,
     width: 1672,
     height: 941,
     left: 0,
@@ -114,7 +123,7 @@ const layouts = {
     explore: [838, 421, 320, 64],
   },
   tablet: {
-    image: tabletMap,
+    image: `${process.env.PUBLIC_URL}/exploration/map/tablet-projects.webp`,
     width: 886,
     height: 926,
     left: 51,
@@ -138,7 +147,7 @@ const layouts = {
     rocketPatch: [510, 492, 84, 124],
   },
   mobile: {
-    image: mobileMap,
+    image: `${process.env.PUBLIC_URL}/exploration/map/mobile-projects.webp`,
     width: 492,
     height: 926,
     left: 995,
@@ -498,6 +507,10 @@ export default function Home() {
   function launch(place, event) {
     if (destination) return;
     trigger.current = event.currentTarget;
+    if (place.artwork) {
+      const artwork = new Image();
+      artwork.src = place.artwork;
+    }
     setDestination(place);
     setArrived(
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
