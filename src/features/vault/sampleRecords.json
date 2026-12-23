@@ -1,0 +1,5 @@
+[
+  {"time":"09:00","unit":"DEMO-01","status":"Ready","actor":"Demo operator","event":"Status viewed"},
+  {"time":"09:01","unit":"DEMO-02","status":"Review","actor":"Demo operator","event":"Check requested"},
+  {"time":"09:02","unit":"DEMO-01","status":"Ready","actor":"Demo viewer","event":"Record viewed"}
+]
